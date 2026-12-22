@@ -1,0 +1,22 @@
+{% extends 'main.html' %}
+
+{%block content%}
+<h1> {{room.name}} </h1>
+<div> 
+    {% for message in messages %}
+
+        <span>{{message}}    --     @{{message.user}}</span>
+        <span> <a href = '{% url "editMessage" room.id message.id %}'>edit</a></span>
+
+
+
+        <hr>
+
+    {% endfor %}
+
+
+</div>
+<a href= '{% url "createMessage" room.id %}'> Post a message...</a>
+
+
+{%endblock content%}

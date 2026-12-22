@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+
+{%block content%}
+<h1> Welcome to LogicLabs </h1>
+<a href = '{% url "createRoom"   %}' class="btn-secondary"> Create Room </a>
+<div>
+        
+
+        <div>
+            {% for room in rooms %}
+            <a href = '{% url "updateRoom" room.id %}' class="btn-secondary"> Edit </a>
+            <a href = '{% url "deleteRoom" room.id %}' class="btn-secondary"> Delete </a>
+            <h2>{{ room.host.username }}</span></h2>
+            <h2>{{room.id}} -- <a href = '{% url "Room" room.id%}' class="btn-primary">{{room.name}}</a></h2>
+            <small>{{room.topic.name}}</small>
+            <hr>
+            {%endfor%}
+        </div>       
+        
+    
+
+
+</div>
+
+{%endblock content%}
+
+

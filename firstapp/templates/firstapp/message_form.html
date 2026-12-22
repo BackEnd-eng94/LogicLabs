@@ -1,0 +1,13 @@
+{% extends 'main.html' %}
+{% block content %}
+<div>
+    <form method = "POST" action = ''>
+        {% csrf_token %}
+        
+        <h2>Write your message here...</h2>
+            {{message_form}}
+            <input type = "submit">
+
+</div>
+
+{% endblock content %}
