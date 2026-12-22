@@ -3,8 +3,6 @@ from django.http import HttpResponse
 from .models import Room, Message, Topic
 from .forms import RoomForm, MessageForm
 
-# rooms = [{'id':1 , 'name': "Python classroom" }, {'id': 2, 'name': "Collaborations"}, {'id': 3, 'name': "Developers"}]
-
 def home(request):
     q = request.GET.get('q')
     topics = Topic.objects.all()
