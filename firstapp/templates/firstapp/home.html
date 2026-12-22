@@ -1,26 +1,51 @@
 {% extends 'main.html' %}
 
 {%block content%}
-<h1> Welcome to LogicLabs </h1>
-<a href = '{% url "createRoom"   %}' class="btn-secondary"> Create Room </a>
-<div>
-        
 
+<style>
+    .home-container{
+        display: grid;
+        grid-template-columns: 1fr 3fr;
+        gap: 10 px
+    }
+
+</style>
+
+
+
+
+<div class = "home-container">
+    <div>
+        <h3>Browse Topics</h3>
+        <div>
+            <a href = '{% url "Home" %}'>All</a>
+        </div>
+        {% for topic in topics %}
+        <div>
+            <a href = '{% url "Home"%}?q={{topic.name | urlencode }}  '>{{topic}}</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div>
+
+        <a href = '{% url "createRoom"   %}' class="btn-secondary"> Create Room </a>
+        <hr>
         <div>
             {% for room in rooms %}
             <a href = '{% url "updateRoom" room.id %}' class="btn-secondary"> Edit </a>
             <a href = '{% url "deleteRoom" room.id %}' class="btn-secondary"> Delete </a>
             <h2>{{room.name}}</h2>
             <h2>{{room.host.username}} -- <a href = '{% url "Room" room.id%}' class="btn-primary"> Enter room </a></h2>
-        
             <hr>
             {%endfor%}
-        </div>       
-        
-    
+        </div>  
 
+    </div>
 
-</div>
+   
+</div>  
+
 
 {%endblock content%}
 

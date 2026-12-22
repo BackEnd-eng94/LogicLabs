@@ -1,14 +1,19 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .models import Room, Message
+from .models import Room, Message, Topic
 from .forms import RoomForm, MessageForm
 
 # rooms = [{'id':1 , 'name': "Python classroom" }, {'id': 2, 'name': "Collaborations"}, {'id': 3, 'name': "Developers"}]
 
 def home(request):
-
-    rooms = Room.objects.all()    #Room model manager could be used for multiple commands, .all(), .filter(), .orderby(value1, -value2)
-    infos = {'rooms': rooms}
+    q = request.GET.get('q')
+    topics = Topic.objects.all()
+    
+    if q != None:
+        rooms = Room.objects.filter(topic__name = q)  #Room model manager could be used for multiple commands, .all(), .filter(), .orderby(value1, -value2) 
+    else:
+        rooms = Room.objects.all()
+    infos = {'rooms': rooms, 'topics':topics}
     return render(request,'firstapp/home.html', infos )
 
 def room(request, pk):
@@ -52,11 +57,6 @@ def editMessage(request, pk_message, pk_room):
 
     return render(request, 'firstapp/message_form.html', infos )
 
-    
-
-def sayhello(request):
-    names = {"name": "Aman"}
-    return render(request,'hello.html', names)
 
 def createRoom(request):
     form = RoomForm()
