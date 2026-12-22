@@ -6,7 +6,7 @@
     {% for message in messages %}
 
         <span>{{message}}    --     @{{message.user}}</span>
-        <span> <a href = '{% url "editMessage" room.id message.id %}'>edit</a></span>
+        <span> <a href = '{% url "editMessage" room.id message.id %}' class = "btn-secondary">edit</a></span>
 
 
 
@@ -16,7 +16,7 @@
 
 
 </div>
-<a href= '{% url "createMessage" room.id %}'> Post a message...</a>
+<a href= '{% url "createMessage" room.id %}' class="btn-primary"> Post a message...</a>
 
 
 {%endblock content%}
