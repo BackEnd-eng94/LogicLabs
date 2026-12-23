@@ -22,14 +22,14 @@
         </div>
         {% for topic in topics %}
         <div>
-            <a href = '{% url "Home"%}?q={{topic.name | urlencode }}  '>{{topic}}</a>
+            <a href = '{% url "Home"%}?q={{topic.name | urlencode }}'>{{topic}}</a>
         </div>
         {% endfor %}
     </div>
 
     <div>
 
-        <a href = '{% url "createRoom"   %}' class="btn-secondary"> Create Room </a>
+        <a href = '{% url "createRoom"   %}' class="btn-primary"> Create Room </a>
         <hr>
         <div>
             {% for room in rooms %}

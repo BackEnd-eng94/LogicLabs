@@ -8,7 +8,7 @@ def home(request):
     topics = Topic.objects.all()
     
     if q != None:
-        rooms = Room.objects.filter(topic__name = q)  #Room model manager could be used for multiple commands, .all(), .filter(), .orderby(value1, -value2) 
+        rooms = Room.objects.filter(topic__name__icontains = q)  #Room model manager could be used for multiple commands, .all(), .filter(), .orderby(value1, -value2) 
     else:
         rooms = Room.objects.all()
     infos = {'rooms': rooms, 'topics':topics}
