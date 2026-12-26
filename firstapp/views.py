@@ -1,16 +1,24 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
+from django.db.models import Q
 from .models import Room, Message, Topic
 from .forms import RoomForm, MessageForm
 
 def home(request):
+    # q is the search parameter that I derived from the dynamuc url routing
+    # Extract the string that is the value of parameter q
     q = request.GET.get('q')
+
+    # List of all topics to chose from,
     topics = Topic.objects.all()
-    
+
+    # if the user is searching, filter the result accordingly  else show all the rooms
     if q != None:
-        rooms = Room.objects.filter(topic__name__icontains = q)  #Room model manager could be used for multiple commands, .all(), .filter(), .orderby(value1, -value2) 
-    else:
-        rooms = Room.objects.all()
+        rooms = Room.objects.filter(
+            Q(topic__name__icontains = q) |    #  filter the rooms for which topic name at least contains q. topic__name is a superset of q
+            Q(name__icontains = q))            #  OR filter the rooms for which room name atleast contains q
+    else:                                      
+        rooms = Room.objects.all()             # if q == None, that is the user searches without providing q, show all rooms.
     infos = {'rooms': rooms, 'topics':topics}
     return render(request,'firstapp/home.html', infos )
 
