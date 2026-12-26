@@ -5,8 +5,7 @@ from .models import Room, Message, Topic
 from .forms import RoomForm, MessageForm
 
 def home(request):
-    # q is the search parameter that I derived from the dynamuc url routing
-    # Extract the string that is the value of parameter q
+    # q is the search parameter that I derived from the dynamic url routing
     q = request.GET.get('q')
 
     # List of all topics to chose from,
