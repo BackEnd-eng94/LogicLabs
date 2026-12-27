@@ -3,7 +3,7 @@
 
 **© 2026 LogicLabs. All Rights Reserved.**
 
-LogicLabs is an original software project and intellectual property developed and owned by its author.
+LogicLabs is an original software project and intellectual property developed and owned by Aman Kharabanda
 
 All rights, title and interest in the original materials comprising the LogicLabs project are reserved by the copyright holder.
 
