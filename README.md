@@ -17,7 +17,7 @@ All rights, title and interest in the original materials comprising the LogicLab
 - Django Views
 - Django URL Routing
 - Django Models
-- Django Forms and ModelForms  ##
+- Django Forms and ModelForms  
 
 ## Project Files
 
