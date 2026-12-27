@@ -11,44 +11,63 @@
 
 </style>
 
+<style>
+  .spaced-para {
+    margin-bottom: 32px;
+  }
+</style>
 
 <div>
-
-    <a href = "{% url 'userRegister' %}" class = 'btn-primary'> Sign-up here </a>
-
-
-
-
+    
+    
+    
     <div class = "home-container">
         <div>
-            <h3>Browse Topics</h3>
-            <div>
-                <a href = '{% url "Home" %}' class= 'btn-secondary'>All</a>
-            </div>
-            {% for topic in topics %}
-            <div>
-                <a href = '{% url "Home"%}?q={{topic.name | urlencode }}' class = 'btn-secondary'>{{topic}}</a>
-            </div>
-            {% endfor %}
+
+            <p class="spaced-para">
+                <a href = "{% url 'userRegister' %}" class = 'btn-primary'> Sign-up here </a>
+                <a href = "/login" class = 'btn-primary'> Login </a>
+            </p>
+
+
+
+
+
+            <p>
+                <div>
+                    <h3>Browse Topics</h3>
+                    <div>
+                        <a href = '{% url "Home" %}' class= 'btn-secondary'>All</a>
+                    </div>
+                    {% for topic in topics %}
+                    <div>
+                        <a href = '{% url "Home"%}?q={{topic.name | urlencode }}' class = 'btn-secondary'>{{topic}}</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            
+            </p>
+
         </div>
-
         <div>
-
             <div>
                 <h5> {{room_count}} Rooms available </h5>
             </div>
 
-            <a href = '{% url "createRoom"   %}' class="btn-primary"> Create Room </a>
-            <hr>
-            <div>
-                {% for room in rooms %}
-                <a href = '{% url "updateRoom" room.id %}' class="btn-secondary"> Edit </a>
-                <a href = '{% url "deleteRoom" room.id %}' class="btn-secondary"> Delete </a>
-                <h2>{{room.name}}</h2>
-                <h2>{{room.host.username}} -- <a href = '{% url "Room" room.id%}' class="btn-primary"> Enter room </a></h2>
-                <hr>
-                {%endfor%}
-            </div>  
+            <p class="spaced-para">
+                <a href = '{% url "createRoom"   %}' class="btn-primary"> Create Room </a>
+            </p>
+            
+            <p>
+                <div>
+                    {% for room in rooms %}
+                    <a href = '{% url "updateRoom" room.id %}' class="btn-secondary"> Edit </a>
+                    <a href = '{% url "deleteRoom" room.id %}' class="btn-secondary"> Delete </a>
+                    <h2>{{room.name}}</h2>
+                    <h2>{{room.host.username}} -- <a href = '{% url "Room" room.id%}' class="btn-primary"> Enter room </a></h2>
+                    {%endfor%}
+                </div>  
+            </p>
 
         </div>
 
