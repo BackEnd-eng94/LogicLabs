@@ -8,7 +8,16 @@ LogicLabs is an original software project and intellectual property developed an
 All rights, title and interest in the original materials comprising the LogicLabs project are reserved by the copyright holder.
 
 
-## Hi there, I have built a communication application ##
+## Hi there, I have built a communication application  ##
+
+## My stack here:
+- Python
+- Django
+- Django ORM
+- Django Views
+- Django URL Routing
+- Django Models
+- Django Forms and ModelForms  ##
 
 ## Project Files
 
