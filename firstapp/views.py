@@ -3,7 +3,7 @@ from django.http import HttpResponse
 from django.db.models import Q
 from .models import Room, Message, Topic
 from .forms import RoomForm, MessageForm
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 
@@ -48,16 +48,17 @@ def userRegister(request):
     infos = {'form': form}
     return render(request, 'firstapp/userlogin_form.html', infos )
 
-def userLogging(request, input_u, input_p):
-
-    
+def userLogging(request, input_u, input_p):  
     meta_user = authenticate(username = input_u , password = input_p)
-
+    
     if meta_user is None:
-        return None
+        form = AuthenticationForm()
+        infos = {'form': form, 'message': 'Please enter a correct username and password. Note that both fields may be case-sensitive.'}  
+        return render(request, 'registration/login.html', infos)
 
     login(request, meta_user)
-    return meta_user
+    user_id = request.user.id
+    return redirect("profile", user_id)
 
 def userLogout(request):
     logout(request)
