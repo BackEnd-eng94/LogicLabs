@@ -7,6 +7,9 @@ LogicLabs is an original software project and intellectual property developed an
 
 All rights, title and interest in the original materials comprising the LogicLabs project are reserved by the copyright holder.
 
+
+## Hi there, I have built a communication application ##
+
 ## Project Files
 
 The project consists of the following files and directories:

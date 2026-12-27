@@ -1,0 +1,17 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<h1> Sign up </h1>
+<form method = "POST"> 
+    {% csrf_token %}
+    {{form}}
+    <input type = "submit" name = "Login" class="btn-primary">
+
+
+
+
+
+
+</form>
+{% endblock content %}

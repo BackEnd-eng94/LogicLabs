@@ -2,7 +2,9 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.db.models import Q
 from .models import Room, Message, Topic
-from .forms import RoomForm, MessageForm
+from .forms import RoomForm, MessageForm, CreateUser 
+
+from django.contrib.auth.models import User
 
 def home(request):
     # q is the search parameter that I derived from the dynamic url routing
@@ -11,15 +13,47 @@ def home(request):
     # List of all topics to chose from,
     topics = Topic.objects.all()
 
+    room_count = len(Room.objects.all())
+
     # if the user is searching, filter the result accordingly  else show all the rooms
+ 
+    # Search logic- show the rooms where the room topic at least contains q  OR the name atleast contains q OR description at least contains q 
     if q != None:
         rooms = Room.objects.filter(
-            Q(topic__name__icontains = q) |    #  filter the rooms for which topic name at least contains q. topic__name is a superset of q
-            Q(name__icontains = q))            #  OR filter the rooms for which room name atleast contains q
+            Q(topic__name__icontains = q) |    #  i have filtered the rooms for which topic name at least contains q. topic__name is a superset of q
+            Q(name__icontains = q)       |     #  OR filter the rooms for which room name atleast contains q
+            Q(description__icontains = q))
+        
+        room_count =  rooms.count()            # using rooms.count() works faster than len(rooms)                                             
+    
     else:                                      
         rooms = Room.objects.all()             # if q == None, that is the user searches without providing q, show all rooms.
-    infos = {'rooms': rooms, 'topics':topics}
+        
+        room_count = rooms.count()                  
+    
+    infos = {'rooms': rooms, 'topics':topics, 'room_count': room_count }
     return render(request,'firstapp/home.html', infos )
+
+def register(request):
+
+    form = CreateUser()
+
+    if request.method == 'POST':
+
+        form = CreateUser(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('Home')  # I will come here later, and redirect to user profile
+
+    infos = {'form' : form}
+    return render(request, 'firstapp/userlogin_form.html', infos )
+
+
+
+
+
+
 
 def room(request, pk):
 
@@ -85,9 +119,10 @@ def updateRoom(request, pk):
         form = RoomForm(request.POST, instance = room_e)
         if form.is_valid():
             form.save()
+            return redirect('Room', pk)
 
     infos = {'form': form}
-    return render(request, 'firstapp/room_form.html', infos)
+    return render(request,'firstapp/room_form.html', infos)
 
 def deleteRoom(request, pk):
 

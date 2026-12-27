@@ -1,5 +1,6 @@
 from django.forms import ModelForm
 from .models import Room, Message
+from django.contrib.auth.models import User
 
 
 class RoomForm(ModelForm):
@@ -13,3 +14,9 @@ class MessageForm(ModelForm):
     class Meta:
         model = Message
         fields = '__all__'
+
+class CreateUser(ModelForm):
+
+    class Meta:
+        model = User
+        fields = ['username', 'first_name', 'last_name', 'email', 'password']
