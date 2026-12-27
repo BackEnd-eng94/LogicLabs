@@ -2,9 +2,8 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.db.models import Q
 from .models import Room, Message, Topic
-from .forms import RoomForm, MessageForm, CreateUser 
-
-from django.contrib.auth.models import User
+from .forms import RoomForm, MessageForm
+from django.contrib.auth.forms import UserCreationForm
 
 def home(request):
     # q is the search parameter that I derived from the dynamic url routing
@@ -34,26 +33,18 @@ def home(request):
     infos = {'rooms': rooms, 'topics':topics, 'room_count': room_count }
     return render(request,'firstapp/home.html', infos )
 
-def register(request):
+def userRegister(request):
 
-    form = CreateUser()
+    form = UserCreationForm()
 
     if request.method == 'POST':
-
-        form = CreateUser(request.POST)
-
+        form(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('Home')  # I will come here later, and redirect to user profile
-
-    infos = {'form' : form}
+            return redirect('Home')
+        
+    infos = {'form': form}
     return render(request, 'firstapp/userlogin_form.html', infos )
-
-
-
-
-
-
 
 def room(request, pk):
 
