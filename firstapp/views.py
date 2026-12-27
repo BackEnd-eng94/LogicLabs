@@ -4,6 +4,7 @@ from django.db.models import Q
 from .models import Room, Message, Topic
 from .forms import RoomForm, MessageForm
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import authenticate, login, logout
 
 def home(request):
     # q is the search parameter that I derived from the dynamic url routing
@@ -38,13 +39,29 @@ def userRegister(request):
     form = UserCreationForm()
 
     if request.method == 'POST':
-        form(request.POST)
+        form = UserCreationForm(request.method)
         if form.is_valid():
             form.save()
             return redirect('Home')
         
     infos = {'form': form}
     return render(request, 'firstapp/userlogin_form.html', infos )
+
+def userLogging(request, input_u, input_p):
+
+    
+    meta_user = authenticate(username = input_u , password = input_p)
+
+    if meta_user is None:
+        return None
+
+    login(request, meta_user)
+    return meta_user
+
+def userLogout(request):
+    logout(request)
+
+    return redirect('Home')
 
 def room(request, pk):
 
@@ -123,6 +140,17 @@ def deleteRoom(request, pk):
         room_rm.delete()
         return redirect('Home')
 
-
     return render(request, 'firstapp/delete_room.html' )
 
+def userProfile(request):
+
+    if request.user.is_authenticated:
+        current_user = request.user
+
+        infos = {'current_user': current_user}
+        return render(request, 'firstapp/userprofile.html', infos)
+
+    else:
+        return redirect('Home')
+
+    

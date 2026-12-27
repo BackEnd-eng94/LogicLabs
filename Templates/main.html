@@ -504,6 +504,17 @@
     <!-- Navigation -->
     {% include 'navbar.html' %}
 
+    {% if user.is_authenticated %}
+
+        <div style="position: fixed; top: 15px; right: 15px;">
+            <form action="{% url 'userLogout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class = "btn-secondary">Log Out</button>
+            </form>
+        </div>
+    
+    {% endif %}
+
     <!-- Main content -->
     <main>
         <div class="container">
