@@ -6,6 +6,7 @@ from django.contrib.auth import views as auth_views
 urlpatterns = [path('', views.home, name = "Home"),
                path('registrationuser/', views.userRegister, name="userRegister"),
                path('login/', auth_views.LoginView.as_view(template_name = 'registration/login.html')),
+               path('accounts/login/', auth_views.LoginView.as_view(template_name = 'registration/login.html')),  #for the login required functionality
                path('accounts/profile/', views.userProfile, name="profile"),
                path('logoutuser/', views.userLogout, name="userLogout"),
                path('room/<str:pk>/', views.room, name="Room"),

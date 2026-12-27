@@ -5,6 +5,7 @@ from .models import Room, Message, Topic
 from .forms import RoomForm, MessageForm
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 
 def home(request):
     # q is the search parameter that I derived from the dynamic url routing
@@ -73,6 +74,7 @@ def room(request, pk):
         
     return render(request,'firstapp/room.html', infos)
 
+@login_required()      # For creating a message in a room, login is required.
 def create_message(request, pk):
 
     room = Room.objects.get( id = pk )
@@ -89,6 +91,7 @@ def create_message(request, pk):
     infos = {'message_form': message_form}
     return render(request,'firstapp/message_form.html', infos)
 
+@login_required()
 def editMessage(request, pk_message, pk_room):
 
     message_e = Message.objects.get(id = pk_message)
@@ -104,7 +107,7 @@ def editMessage(request, pk_message, pk_room):
 
     return render(request, 'firstapp/message_form.html', infos )
 
-
+@login_required()
 def createRoom(request):
     form = RoomForm()
     if request.method == "POST":
@@ -118,6 +121,7 @@ def createRoom(request):
     infos = {'form': form }
     return render(request,'firstapp/room_form.html', infos)
 
+@login_required()
 def updateRoom(request, pk):
     room_e = Room.objects.get( id = pk )
     print(room_e)
@@ -132,6 +136,7 @@ def updateRoom(request, pk):
     infos = {'form': form}
     return render(request,'firstapp/room_form.html', infos)
 
+@login_required()
 def deleteRoom(request, pk):
 
     room_rm = Room.objects.get(id = pk)
@@ -142,6 +147,7 @@ def deleteRoom(request, pk):
 
     return render(request, 'firstapp/delete_room.html' )
 
+@login_required()
 def userProfile(request):
 
     if request.user.is_authenticated:
