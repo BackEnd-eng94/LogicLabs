@@ -7,8 +7,13 @@ LogicLabs is an original software project and intellectual property developed an
 
 All rights, title and interest in the original materials comprising the LogicLabs project are reserved by the copyright holder.
 
-
 ## Hi there, I have built a communication application  ##
+
+## Check out my core code implementation here:
+
+- [Django Views](firstapp/views.py)
+- [Application URLs](firstapp/urls.py)
+- [Database Models](firstapp/models.py)
 
 ## My stack here:
 - Python
@@ -19,13 +24,10 @@ All rights, title and interest in the original materials comprising the LogicLab
 - Django Models
 - Django Forms and ModelForms  
 
-## Project Files
-
-The project consists of the following files and directories:
+## Project Structure
 
 ```text
 LogicLabs/
-│
 ├── .dockerignore
 ├── .gitignore
 ├── Dockerfile
@@ -34,13 +36,23 @@ LogicLabs/
 ├── manage.py
 │
 ├── LogicLabs/
-│   └── Django project configuration
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
 │
 ├── firstapp/
-│   └── Application source code
+│   ├── migrations/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   └── tests.py
 │
 └── Templates/
-    └── HTML templates and frontend components
 ```
 
 ## Intellectual Property

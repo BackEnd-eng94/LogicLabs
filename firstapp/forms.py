@@ -14,9 +14,3 @@ class MessageForm(ModelForm):
     class Meta:
         model = Message
         fields = '__all__'
-
-class CreateUser(ModelForm):
-
-    class Meta:
-        model = User
-        fields = ['username', 'first_name', 'last_name', 'email', 'password']
